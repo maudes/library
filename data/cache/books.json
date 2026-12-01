@@ -1765,6 +1765,33 @@
     "status": "found",
     "v": 6
   },
+  "4253d1f4-a99a-80db-942d-c7c3f5b7e264": {
+    "checked": "2026-12-01",
+    "cover": "covers/4253d1f4-a99a-80db-942d-c7c3f5b7e264.jpg",
+    "isbn": "9781838770051",
+    "signature": "Body Language|和屍體說話|A.K Turner||",
+    "source": "google",
+    "status": "found",
+    "v": 6
+  },
+  "4263d1f4-a99a-8038-927d-f20a9afff46d": {
+    "checked": "2026-12-01",
+    "cover": "covers/4263d1f4-a99a-8038-927d-f20a9afff46d.jpg",
+    "isbn": "9781504772563",
+    "signature": "Distress Signals|信號求救|Catherine Ryan Howard||",
+    "source": "google",
+    "status": "found",
+    "v": 6
+  },
+  "4273d1f4-a99a-8094-8303-d5a7c5315aba": {
+    "checked": "2026-12-01",
+    "cover": "",
+    "isbn": "",
+    "signature": "少年來了|소년이온다|韓江||",
+    "source": "",
+    "status": "not_found",
+    "v": 6
+  },
   "pick-07986406523a75e3": {
     "checked": "2026-11-08",
     "cover": "covers/pick-07986406523a75e3.jpg",
