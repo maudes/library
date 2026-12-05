@@ -142,13 +142,13 @@
     "v": 2
   },
   "1f33d1f4-a99a-802b-b072-edfe3af508f2": {
-    "checked": "2026-10-14",
+    "checked": "2026-12-05",
     "cover": "",
     "isbn": "9789575454173",
     "signature": "少女復仇記|霧之旗|松本清張||",
     "source": "google",
     "status": "found",
-    "v": 6
+    "v": 7
   },
   "1f33d1f4-a99a-802c-a3e1-f7d9be4c8584": {
     "checked": "2026-10-13",
@@ -774,13 +774,13 @@
     "status": "found"
   },
   "1f33d1f4-a99a-8093-8864-c836539ee456": {
-    "checked": "2026-11-20",
+    "checked": "2026-12-05",
     "cover": "",
     "isbn": "9789579609951",
     "signature": "長夜難明||紫金陳||",
     "source": "google",
     "status": "found",
-    "v": 6
+    "v": 7
   },
   "1f33d1f4-a99a-8093-bfef-e8f4ac541d61": {
     "checked": "2026-10-13",
@@ -1298,49 +1298,49 @@
     "v": 2
   },
   "1f63d1f4-a99a-8082-a959-fa02e56317c2": {
-    "checked": "2026-11-20",
+    "checked": "2026-12-05",
     "cover": "",
     "isbn": "",
     "signature": "被迫成名的小說家||青青綠蘿裙||",
     "source": "",
     "status": "not_found",
-    "v": 6
+    "v": 7
   },
   "1fb3d1f4-a99a-804a-acae-d179611de7cf": {
-    "checked": "2026-11-20",
+    "checked": "2026-12-05",
     "cover": "",
     "isbn": "",
     "signature": "無限公路就業指南||居一木||",
     "source": "",
     "status": "not_found",
-    "v": 6
+    "v": 7
   },
   "2063d1f4-a99a-80cf-ad29-e2478ad10da8": {
-    "checked": "2026-11-20",
+    "checked": "2026-12-05",
     "cover": "",
     "isbn": "",
     "signature": "當反派是會上癮的！[無限]||孤隅||",
     "source": "",
     "status": "not_found",
-    "v": 6
+    "v": 7
   },
   "20b3d1f4-a99a-8062-bdef-f14382ec3581": {
-    "checked": "2026-11-20",
+    "checked": "2026-12-05",
     "cover": "",
     "isbn": "",
     "signature": "兇案現場直播||退戈||",
     "source": "",
     "status": "not_found",
-    "v": 6
+    "v": 7
   },
   "2123d1f4-a99a-8005-8bb1-e05f77ca4af3": {
-    "checked": "2026-11-20",
+    "checked": "2026-12-05",
     "cover": "",
     "isbn": "",
     "signature": "歧路||退戈||",
     "source": "",
     "status": "not_found",
-    "v": 6
+    "v": 7
   },
   "2293d1f4-a99a-8082-acf9-e9d9b9028d24": {
     "checked": "2026-10-13",
@@ -1607,13 +1607,13 @@
     "v": 2
   },
   "3473d1f4-a99a-8078-b505-c0d694d5b56f": {
-    "checked": "2026-11-20",
+    "checked": "2026-12-05",
     "cover": "",
     "isbn": "",
     "signature": "等到青蟬墜落||丁墨||",
     "source": "",
     "status": "not_found",
-    "v": 6
+    "v": 7
   },
   "36c3d1f4-a99a-802e-9bc9-ddb8a88c105c": {
     "checked": "2026-10-13",
@@ -1784,13 +1784,13 @@
     "v": 6
   },
   "4273d1f4-a99a-8094-8303-d5a7c5315aba": {
-    "checked": "2026-12-01",
-    "cover": "",
-    "isbn": "",
-    "signature": "少年來了|소년이온다|韓江||",
-    "source": "",
-    "status": "not_found",
-    "v": 6
+    "checked": "2026-12-05",
+    "cover": "covers/4273d1f4-a99a-8094-8303-d5a7c5315aba.jpg",
+    "isbn": "9789864897827",
+    "signature": "少年來了|소년이 온다|韓江||",
+    "source": "google",
+    "status": "found",
+    "v": 7
   },
   "pick-07986406523a75e3": {
     "checked": "2026-11-08",
@@ -2064,22 +2064,22 @@
     "v": 6
   },
   "tbr-6251679a3fb1a121": {
-    "checked": "2026-11-08",
-    "cover": "",
+    "checked": "2026-12-05",
+    "cover": "covers/tbr-6251679a3fb1a121.webp",
     "isbn": "",
-    "signature": "台灣地方政治讀本||嚴婉玲||",
-    "source": "",
-    "status": "not_found",
-    "v": 6
+    "signature": "台灣地方政治讀本||嚴婉玲||https://s2.eslite.com/unsafe/fit-in/x1200/smart/filters:sharpen(sigma):format(webp)/s.eslite.com/b2b/newItem/2026/09/30/8141_134043845_582_mainCoverImage1.jpg",
+    "source": "notion",
+    "status": "found",
+    "v": 7
   },
   "tbr-cef1efe05e2cdf25": {
-    "checked": "2026-11-08",
-    "cover": "",
-    "isbn": "",
-    "signature": "跳舞的熊||Witold Szabłowski||",
-    "source": "",
-    "status": "not_found",
-    "v": 6
+    "checked": "2026-12-05",
+    "cover": "covers/tbr-cef1efe05e2cdf25.jpg",
+    "isbn": "9781101993385",
+    "signature": "跳舞的熊|Dancing Bears: True Stories of People Nostalgic for Life Under Tyranny|Witold Szabłowski||",
+    "source": "google",
+    "status": "found",
+    "v": 7
   },
   "tbr-f6748051b617e658": {
     "checked": "2026-11-08",
