@@ -42,6 +42,12 @@ def test_titles_match_ignores_subtitles():
     assert not enrich.titles_match("Sapiens", "Summary of Sapiens: a Brief History of Humankind")
 
 
+def test_titles_match_ignores_bracketed_edition_tags():
+    assert enrich.titles_match("少年來了", "少年來了【新裝紀念版】")
+    assert enrich.titles_match("素食者", "素食者【2024 諾貝爾文學獎得主韓江代表作】")
+    assert not enrich.titles_match("少年來了", "植物妻子【諾貝爾文學獎得主韓江「植物性抗爭」的序曲】")
+
+
 def test_mixed_script_author_names():
     assert enrich.authors_match("石黑一雄", ["石黑一雄(Kazuo Ishiguro)"])
     assert enrich.authors_match("Kazuo Ishiguro", ["石黑一雄(Kazuo Ishiguro)"])

@@ -28,7 +28,7 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_FILE = ROOT / "data" / "cache" / "books.json"
 # Bump when the matching rules improve, so books without a cover are retried.
-CACHE_VERSION = 6
+CACHE_VERSION = 7
 COVERS_DIR = ROOT / "static" / "covers"
 
 _session = requests.Session()
@@ -64,9 +64,11 @@ def _norm(text: str) -> str:
 
 
 def _title_core(text: str) -> str:
-    """Title without subtitle, series number or leading article:
-    "Sapiens: A Brief…" -> "sapiens", "The Black Book" -> "blackbook"."""
-    text = re.split(r"[:：(（—–]| - ", text)[0]
+    """Title without subtitle, edition tag, series number or leading article:
+    "Sapiens: A Brief…" -> "sapiens", "少年來了【新裝紀念版】" -> "少年來了",
+    "The Black Book" -> "blackbook"."""
+    # 【…】 is how Taiwanese listings add edition and marketing tags after the title.
+    text = re.split(r"[:：(（【—–]| - ", text)[0]
     # Descriptors some editions add: "Crying in H Mart, A Memoir", "Vanish: A Novel"
     text = re.sub(r",?\s+(a|an)\s+(novel|memoir|thriller|mystery|novella)\b.*$", "", text, flags=re.IGNORECASE)
     text = re.sub(r"^\s*(the|a|an)\s+", "", text, flags=re.IGNORECASE)
