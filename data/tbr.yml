@@ -2,6 +2,9 @@
 # Edit this file on github.com (pencil icon); the site updates about a minute
 # after you save. Only title and author are required. Covers are found
 # automatically; add `isbn:` or `cover_url:` if a cover is wrong or missing.
+# A book that is already in your read list (Notion, status Done) is hidden from
+# the page automatically, so you never have to delete it here; its cover link
+# and ISBN move over to the read book.
 #
 #
 

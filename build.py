@@ -18,7 +18,7 @@ from src.posts import load_posts
 from src.notion_source import capitalize_titles, load_from_csv, load_from_notion
 from src.render import render
 from src.stats import build_stats
-from src.taste import build_taste, genre_gaps, load_genres, load_pool, load_tbr, write_genre_gaps
+from src.taste import build_taste, drop_read, genre_gaps, load_genres, load_pool, load_tbr, write_genre_gaps
 
 ROOT = Path(__file__).resolve().parent
 
@@ -51,7 +51,7 @@ def main() -> int:
 
     # Books for the taste page (to-read, recommendations) get covers through the
     # same lookup, so they must be in the same enrich() call (it prunes the cache).
-    tbr = load_tbr(ROOT / "data" / "tbr.yml")
+    tbr = drop_read(load_tbr(ROOT / "data" / "tbr.yml"), books)  # books you've read leave the to-read list
     pool = load_pool(ROOT / "data" / "picks.yml")
     shelf_books = [s.book for s in tbr + pool]
 

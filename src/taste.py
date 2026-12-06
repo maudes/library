@@ -230,6 +230,31 @@ def load_tbr(path: Path) -> list[ShelfBook]:
     return _load_shelf(path, "tbr")
 
 
+def drop_read(tbr: list[ShelfBook], books: list[Book]) -> list[ShelfBook]:
+    """Leave out to-read books that are already in the read list (Notion, status Done).
+
+    Matched by title or second title, ignoring case and spacing. A cover link or
+    ISBN typed on the to-read entry isn't lost: it moves to the read book when
+    that book has none of its own. data/tbr.yml itself is never edited.
+    """
+    by_title: dict[str, Book] = {}
+    for b in books:
+        for t in (b.title, b.second_title):
+            if t:
+                by_title.setdefault(title_id(t), b)
+    kept = []
+    for entry in tbr:
+        keys = [title_id(t) for t in (entry.book.title, entry.book.second_title) if t]
+        read = next((by_title[k] for k in keys if k in by_title), None)
+        if read is None:
+            kept.append(entry)
+            continue
+        log.info("tbr.yml: %r is already in your read list, so it's left off the to-read list", entry.book.title)
+        read.cover_url = read.cover_url or entry.book.cover_url
+        read.isbn = read.isbn or entry.book.isbn
+    return kept
+
+
 def load_pool(path: Path) -> list[ShelfBook]:
     return _load_shelf(path, "pick")
 

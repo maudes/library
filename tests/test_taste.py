@@ -137,3 +137,43 @@ def test_write_genre_gaps_is_sorted_and_keeps_chinese(tmp_path):
     assert "alpha 書" in path.read_text(encoding="utf-8")        # not \u-escaped
     write_genre_gaps(path, [])
     assert json.loads(path.read_text(encoding="utf-8")) == []
+
+
+# --- To-read books you've since read drop off the to-read list -----------------
+
+from src.taste import drop_read
+
+
+def entry(title, second="", cover_url="", isbn=""):
+    return ShelfBook(book=Book(id=title, title=title, second_title=second, author="A", genre="", year=0,
+                               cover_url=cover_url, isbn=isbn))
+
+
+def test_drop_read_removes_books_in_the_read_list_ignoring_case_and_spacing():
+    read = [lib_book("1", "Dancing  Bears"), lib_book("2", "台灣地方政治讀本")]
+    kept = drop_read([entry("dancing bears"), entry("台灣地方政治讀本"), entry("Still To Read")], read)
+    assert [e.book.title for e in kept] == ["Still To Read"]
+
+
+def test_drop_read_matches_on_the_second_title_too():
+    read = [lib_book("1", "跳舞的熊", second="Dancing Bears")]
+    assert drop_read([entry("Dancing Bears")], read) == []
+    assert [e.book.title for e in drop_read([entry("Another Book", second="Other")], read)] == ["Another Book"]
+
+
+def test_drop_read_hands_the_cover_and_isbn_to_the_read_book():
+    read = lib_book("1", "台灣地方政治讀本")
+    drop_read([entry("台灣地方政治讀本", cover_url="https://example.com/c.jpg", isbn="9789863590000")], [read])
+    assert read.cover_url == "https://example.com/c.jpg" and read.isbn == "9789863590000"
+
+
+def test_drop_read_never_overwrites_the_read_books_own_cover():
+    read = lib_book("1", "Book")
+    read.cover_url, read.isbn = "https://example.com/mine.jpg", "9780000000001"
+    drop_read([entry("Book", cover_url="https://example.com/theirs.jpg", isbn="9789999999999")], [read])
+    assert read.cover_url == "https://example.com/mine.jpg" and read.isbn == "9780000000001"
+
+
+def test_drop_read_keeps_everything_when_nothing_is_read():
+    tbr = [entry("A"), entry("B")]
+    assert drop_read(tbr, []) == tbr

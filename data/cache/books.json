@@ -1794,11 +1794,11 @@
   },
   "42d3d1f4-a99a-80f8-a3a0-cec2572580b6": {
     "checked": "2026-12-06",
-    "cover": "",
+    "cover": "covers/42d3d1f4-a99a-80f8-a3a0-cec2572580b6.webp",
     "isbn": "",
-    "signature": "台灣地方政治讀本||嚴婉玲||",
-    "source": "",
-    "status": "not_found",
+    "signature": "台灣地方政治讀本||嚴婉玲||https://s2.eslite.com/unsafe/fit-in/x1200/smart/filters:sharpen(sigma):format(webp)/s.eslite.com/b2b/newItem/2026/09/30/8141_134043845_582_mainCoverImage1.jpg",
+    "source": "notion",
+    "status": "found",
     "v": 7
   },
   "pick-07986406523a75e3": {
@@ -2071,15 +2071,6 @@
     "source": "google",
     "status": "found",
     "v": 6
-  },
-  "tbr-6251679a3fb1a121": {
-    "checked": "2026-12-05",
-    "cover": "covers/tbr-6251679a3fb1a121.webp",
-    "isbn": "",
-    "signature": "台灣地方政治讀本||嚴婉玲||https://s2.eslite.com/unsafe/fit-in/x1200/smart/filters:sharpen(sigma):format(webp)/s.eslite.com/b2b/newItem/2026/09/30/8141_134043845_582_mainCoverImage1.jpg",
-    "source": "notion",
-    "status": "found",
-    "v": 7
   },
   "tbr-cef1efe05e2cdf25": {
     "checked": "2026-12-05",

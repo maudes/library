@@ -23,7 +23,7 @@ Curious people can flip through my card, and I can flip through theirs.
 | Page | What it is |
 |---|---|
 | **Library** (`/`) | Every book I've finished (marked Done in Notion), with covers, ratings, summaries and stats. Browse as a list or cards; sort and filter. |
-| **Taste** (`/taste/`) | Genre breakdown, top picks, a to-be-read list and "what to read next" suggestions. |
+| **Taste** (`/taste/`) | Genre breakdown, top picks, a to-be-read list (books I've read drop off it) and "what to read next" suggestions. |
 | **Blog** (`/blog/`) | Longer reading notes, written in Markdown. |
 | **Doodles** (`/doodles/`) | Drawings, grouped in series (30 Days Challenge, 少女摩門特), with a lightbox viewer. |
 
