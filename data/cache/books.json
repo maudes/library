@@ -1801,6 +1801,33 @@
     "status": "found",
     "v": 7
   },
+  "4353d1f4-a99a-804d-acf1-c08e7d44bbc3": {
+    "checked": "2026-12-25",
+    "cover": "covers/4353d1f4-a99a-804d-acf1-c08e7d44bbc3.jpg",
+    "isbn": "9780008639891",
+    "signature": "Sweetpea|謀殺清單|C.J. Skuse||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
+  "43b3d1f4-a99a-80a6-b10b-cc2e6ed2853e": {
+    "checked": "2026-12-25",
+    "cover": "",
+    "isbn": "9789573344179",
+    "signature": "再生||劉梓潔||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
+  "43e3d1f4-a99a-80b8-be90-c222eee9db6a": {
+    "checked": "2026-12-25",
+    "cover": "covers/43e3d1f4-a99a-80b8-be90-c222eee9db6a.jpg",
+    "isbn": "9781503903142",
+    "signature": "Truth and Lies|真相與謊言|Caroline Mitchell||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
   "pick-07986406523a75e3": {
     "checked": "2026-11-08",
     "cover": "covers/pick-07986406523a75e3.jpg",
