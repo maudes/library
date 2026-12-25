@@ -1,9 +1,8 @@
 """Numbers and lists for the "Reading taste" page.
 
-Everything is computed here at build time, like src/stats.py. Three small
+Everything is computed here at build time, like src/stats.py. Two small
 hand-edited files feed it:
   data/genres.yml  topic genre of each book you've read
-  data/tbr.yml     books you want to read
   data/picks.yml   pool of acclaimed books "read next" is chosen from
 """
 
@@ -173,7 +172,9 @@ def genre_summary(books: list[Book], genre_of: dict[str, str]) -> dict:
         r["pct"], r["start"], r["end"] = pct, start, start + pct
         start += pct
     best = [r for r in rows if r["rated"] >= config.TASTE_MIN_RATED and r["avg"] is not None]
+    all_rated = [b.rating for b in tagged if b.rating is not None]
     return {
+        "avg": sum(all_rated) / len(all_rated) if all_rated else None,
         "total": len(tagged),
         "chart": chart,
         "all": rows,
@@ -183,18 +184,20 @@ def genre_summary(books: list[Book], genre_of: dict[str, str]) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# To-be-read list and the "read next" pool
+# The "read next" pool
 # ---------------------------------------------------------------------------
 
 @dataclass
 class ShelfBook:
-    """A book that isn't in Notion (to-read, or a recommendation)."""
+    """A book that isn't in Notion (a recommendation)."""
     book: Book                       # gets its cover from src/enrich.py like any other book
     note: str = ""
     genre: str = ""
     sources: list[str] = field(default_factory=list)
     reason: str = ""
     shown: bool = False      # part of the first set of recommendations (the rest appear on shuffle)
+    presets: list[str] = field(default_factory=list)   # which page presets can show it (see PRESETS)
+    weight: float = 1.0      # how often it is drawn (data/feedback.yml: less / more)
 
 
 def _shelf_book(prefix: str, entry: dict) -> ShelfBook | None:
@@ -226,58 +229,61 @@ def _load_shelf(path: Path, prefix: str) -> list[ShelfBook]:
     return [i for i in items if i]
 
 
-def load_tbr(path: Path) -> list[ShelfBook]:
-    return _load_shelf(path, "tbr")
-
-
-def drop_read(tbr: list[ShelfBook], books: list[Book]) -> list[ShelfBook]:
-    """Leave out to-read books that are already in the read list (Notion, status Done).
-
-    Matched by title or second title, ignoring case and spacing. A cover link or
-    ISBN typed on the to-read entry isn't lost: it moves to the read book when
-    that book has none of its own. data/tbr.yml itself is never edited.
-    """
-    by_title: dict[str, Book] = {}
-    for b in books:
-        for t in (b.title, b.second_title):
-            if t:
-                by_title.setdefault(title_id(t), b)
-    kept = []
-    for entry in tbr:
-        keys = [title_id(t) for t in (entry.book.title, entry.book.second_title) if t]
-        read = next((by_title[k] for k in keys if k in by_title), None)
-        if read is None:
-            kept.append(entry)
-            continue
-        log.info("tbr.yml: %r is already in your read list, so it's left off the to-read list", entry.book.title)
-        read.cover_url = read.cover_url or entry.book.cover_url
-        read.isbn = read.isbn or entry.book.isbn
-    return kept
-
-
 def load_pool(path: Path) -> list[ShelfBook]:
     return _load_shelf(path, "pick")
 
 
+# The page's preset buttons. Each book is tagged with the presets it can appear in:
+#   taste     genres you read most (your top TASTE_TOP_GENRES)
+#   impress   genres you rate clearly highest: at least TASTE_MIN_RATED rated books,
+#             average TASTE_IMPRESS_MARGIN points or more above your overall average
+#   surprise  every other genre, so a step outside your usual reading. The pool is
+#             hand-picked, so nothing in it is a book you'd never touch.
+PRESETS = ("taste", "impress", "surprise")
+
+# data/feedback.yml: what you thought of a recommended book, one line per book.
+#   never  not shown at all (already read and didn't like it, or not interested)
+#   less   drawn less often
+#   more   drawn more often
+FEEDBACK_WEIGHT = {"never": 0.0, "less": 0.3, "more": 2.0}
+
+
+def load_feedback(path: Path) -> dict[str, float]:
+    """title -> weight (0 means never show). Unknown words are ignored with a warning."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
+    out = {}
+    for title, vote in (data or {}).items():
+        word = str(vote).strip().lower()
+        if word not in FEEDBACK_WEIGHT:
+            log.warning("feedback.yml: %r has unknown vote %r (use never, less or more)", title, vote)
+            continue
+        out[title_id(str(title))] = FEEDBACK_WEIGHT[word]
+    return out
+
+
 def recommend(pool: list[ShelfBook], summary: dict, books: list[Book],
-              tbr: list[ShelfBook], n: int | None = None) -> list[ShelfBook]:
+              n: int | None = None, feedback: dict[str, float] | None = None) -> list[ShelfBook]:
     """Every pool book that fits your taste, best first, each with a reason.
 
     score = how much you read the genre x how highly you rate it, plus a small
-    bonus per list the book appears on. Books you've read or already want to
-    read are left out. The first n books with distinct genres are marked
-    `shown` (the page's first set); the page's Shuffle button picks other
-    combinations from the rest.
+    bonus per list the book appears on. Books you've read are left out. Each
+    book is tagged with its `presets`. The best n "taste" books are marked
+    `shown` (the page's first set), one per genre first, then the next best to
+    fill the grid; the page's Shuffle button picks other combinations, drawing
+    books with a higher `weight` more often (see data/feedback.yml).
     """
     n = config.TASTE_PICKS if n is None else n
+    feedback = feedback or {}
     known = {title_id(t) for b in books for t in (b.title, b.second_title) if t}
-    known |= {title_id(s.book.title) for s in tbr}
     by_genre = {r["genre"]: r for r in summary["all"]}
     total = summary["total"] or 1
 
     scored = []
     for s in pool:
         if title_id(s.book.title) in known or (s.book.second_title and title_id(s.book.second_title) in known):
+            continue
+        s.weight = feedback.get(title_id(s.book.title), 1.0)
+        if s.weight == 0:
             continue
         row = by_genre.get(s.genre)
         share = row["count"] / total if row else 0
@@ -287,19 +293,34 @@ def recommend(pool: list[ShelfBook], summary: dict, books: list[Book],
             s.reason = f"You've read {row['count']} in {s.genre}{avg_text}"
         else:
             s.reason = "Something outside your usual genres"
-        scored.append((share * avg + 0.04 * len(s.sources), s))
+        scored.append(((share * avg + 0.04 * len(s.sources)) * s.weight, s))
     scored.sort(key=lambda t: -t[0])
 
+    top = {r["genre"] for r in summary["all"][:config.TASTE_TOP_GENRES]}
+    avg = summary.get("avg")
+    loved = {r["genre"] for r in summary["all"]
+             if avg is not None and r["rated"] >= config.TASTE_MIN_RATED and r["avg"] is not None and r["avg"] >= avg + config.TASTE_IMPRESS_MARGIN}
+    for _, s in scored:
+        s.presets = [p for p, ok in (("taste", s.genre in top), ("impress", s.genre in loved),
+                                     ("surprise", s.genre not in top)) if ok]
+
+    first = []
     seen = set()
     for _, s in scored:
-        if len(seen) < n and s.genre not in seen:
+        if "taste" not in s.presets:
+            continue
+        if s.genre not in seen:
             seen.add(s.genre)
-            s.shown = True
+            first.append(s)
+    chosen = first[:n]
+    chosen += [s for _, s in scored if "taste" in s.presets and s not in chosen][:n - len(chosen)]
+    for s in chosen:
+        s.shown = True
     return [s for _, s in scored]
 
 
 def build_taste(books: list[Book], all_time: dict, genre_of: dict[str, str],
-                tbr: list[ShelfBook], pool: list[ShelfBook]) -> dict:
+                pool: list[ShelfBook], feedback: dict[str, float] | None = None) -> dict:
     """Everything templates/taste.html shows."""
     summary = genre_summary(books, genre_of)
     return {
@@ -308,9 +329,6 @@ def build_taste(books: list[Book], all_time: dict, genre_of: dict[str, str],
         "top_books": all_time["top10"],
         "total": all_time["total"],
         "avg_rating": all_time["avg_rating"],
-        "picks": recommend(pool, summary, books, tbr),
+        "picks": recommend(pool, summary, books, feedback=feedback),
         "picks_count": config.TASTE_PICKS,
-        "tbr": tbr,
-        "playlist_id": config.PLAYLIST_ID,
-        "playlist_title": config.PLAYLIST_TITLE,
     }

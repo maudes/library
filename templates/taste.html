@@ -68,15 +68,22 @@
 <section class="taste-section">
   <div class="taste-head">
     <h2>What to read next</h2>
+    <div class="taste-controls">
+    <div class="taste-presets" id="picks-presets" role="group" aria-label="What kind of recommendation">
+      <button type="button" class="taste-preset" data-preset="taste" aria-pressed="true">My taste</button>
+      <button type="button" class="taste-preset" data-preset="impress" aria-pressed="false">Impress me</button>
+      <button type="button" class="taste-preset" data-preset="surprise" aria-pressed="false">Surprise me</button>
+    </div>
     <button type="button" class="taste-shuffle" id="picks-shuffle">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c2 0 3.3 1 4.5 3l2 4c1.2 2 2.5 3 4.5 3H21M18 14l3 3-3 3M3 17h3.5c1.3 0 2.3-.4 3.1-1.2M13.9 8.2C14.7 7.4 15.7 7 17 7h4M18 4l3 3-3 3"/></svg>
       Shuffle
     </button>
+    </div>
   </div>
-  <p class="taste-sub-head">Matched to my genres and ratings, from award lists</p>
+  <p class="taste-sub-head" id="picks-note" data-taste="The genres I read most, matched to my ratings. Picked from award lists." data-impress="The best books in the genres I rate highest." data-surprise="Genres I rarely read: things I might love but haven't tried yet.">The genres I read most, matched to my ratings. Picked from award lists.</p>
   <ul class="taste-picks" id="taste-picks" data-count="{{ taste.picks_count }}">
     {% for p in taste.picks %}
-    <li class="card" data-genre="{{ p.genre }}"{% if not p.shown %} hidden{% endif %}>
+    <li class="card" data-genre="{{ p.genre }}" data-presets="{{ p.presets | join(' ') }}" data-weight="{{ p.weight }}"{% if not p.shown %} hidden{% endif %}>
       {{ cover(p.book, "md", root) }}
       <div>
         <h3 class="clamp clamp-2">{{ p.book.title }}</h3>
@@ -90,36 +97,5 @@
 </section>
 {% endif %}
 
-<section class="taste-section">
-  <div class="taste-head"><h2>To be read</h2>{% if taste.tbr %}<span>{{ taste.tbr | length }} books</span>{% endif %}</div>
-  {% if taste.tbr %}
-  <ul class="taste-shelf">
-    {% for t in taste.tbr %}
-    <li{% if t.note %} title="{{ t.note }}"{% endif %}>
-      {{ cover(t.book, "fluid", root) }}
-      <p class="taste-title clamp clamp-2">{{ t.book.title }}</p>
-      <p class="taste-meta clamp-1">{{ t.book.author }}</p>
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p class="empty">Nothing on the list yet.</p>
-  {% endif %}
-</section>
-
-{% if taste.playlist_id %}
-<section class="taste-section">
-  <div class="taste-music" id="taste-music" data-playlist="{{ taste.playlist_id }}">
-    <button type="button" class="taste-play" id="taste-play" aria-label="Load and play the playlist: {{ taste.playlist_title }}">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-    </button>
-    <div class="taste-music-text">
-      <h3>{{ taste.playlist_title }}</h3>
-      <p>Reading playlist · YouTube Music · loads only when you press play, shuffled</p>
-    </div>
-    <div class="taste-embed" id="taste-embed" hidden></div>
-  </div>
-</section>
-{% endif %}
 <script src="{{ root }}static/taste.js?v={{ taste_js_version }}"></script>
 {% endblock %}

@@ -1,0 +1,12 @@
+# What I thought of the books under "What to read next". One line per book:
+#
+#   Title: never   already read and didn't like it, or not interested: never shown
+#   Title: less    shown less often
+#   Title: more    shown more often
+#
+# Use the title exactly as it is written in picks.yml. Edit it in this folder (or on
+# github.com) and push; the change shows up when the site rebuilds. Books I've read and
+# rated in Notion are left out automatically; this file is for everything else.
+
+Ordinary Grace: less
+"三體": never

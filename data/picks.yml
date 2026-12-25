@@ -1,7 +1,7 @@
 # Pool of acclaimed books that "Read next" on the taste page is chosen from.
 #
 # The page picks the books that best fit your reading (your most-read genres and
-# how highly you rate them) and skips anything you've read or put in tbr.yml.
+# how highly you rate them) and skips anything you've read.
 # Each entry: title, author, genre (one of TASTE_GENRES in config.py), sources
 # (the lists it appeared on). Optional: second_title, isbn, cover_url.
 # Refresh this pool once a year, e.g. after the Goodreads Choice and NYT lists.
@@ -155,3 +155,84 @@
   author: "David Zucchino"
   genre: History & anthropology
   sources: ["Pulitzer General Nonfiction 2021"]
+
+# --- Taiwanese books (Chinese) ---
+# Award names are as reported by Taiwanese press; "Golden Tripod" = 臺灣文學獎金典獎
+# 年度大獎, "Openbook" = Openbook 好書獎 年度中文創作. Year left out where I couldn't confirm it.
+
+- title: "野豬渡河"
+  author: "張貴興"
+  genre: Literary fiction
+  sources: ["Golden Tripod 2019"]
+
+- title: "猛暑"
+  author: "林俊頴"
+  genre: Literary fiction
+  sources: ["Golden Tripod 2018"]
+
+- title: "七月爍爁"
+  author: "林俊頴"
+  genre: Literary fiction
+  sources: ["Golden Tripod 2025"]
+
+- title: "白色畫像"
+  author: "賴香吟"
+  genre: Literary fiction
+  sources: ["Golden Tripod 2022"]
+
+- title: "鬼地方"
+  author: "陳思宏"
+  genre: Literary fiction
+  sources: ["Golden Tripod"]
+
+- title: "海風酒店"
+  author: "吳明益"
+  genre: Literary fiction
+  sources: ["Openbook 2023"]
+
+- title: "成為真正的人"
+  author: "甘耀明"
+  genre: Literary fiction
+  sources: ["Openbook 2021"]
+
+- title: "殘骸書"
+  author: "陳列"
+  genre: Society & politics
+  sources: ["Golden Tripod"]
+
+- title: "群島有事"
+  author: "朱宥勳"
+  genre: Society & politics
+  sources: ["Openbook 2025"]
+
+- title: "別送"
+  author: "鍾文音"
+  genre: Memoir & biography
+  sources: ["Golden Tripod"]
+
+# --- Outside my usual genres ("Surprise me") ---
+
+- title: "三體"
+  author: "劉慈欣"
+  genre: Fantasy & sci-fi
+  sources: ["Hugo Best Novel 2015"]
+
+- title: "Piranesi"
+  author: "Susanna Clarke"
+  genre: Fantasy & sci-fi
+  sources: ["Women's Prize for Fiction 2021"]
+
+- title: "Station Eleven"
+  author: "Emily St. John Mandel"
+  genre: Fantasy & sci-fi
+  sources: ["Arthur C. Clarke Award 2015"]
+
+- title: "Thinking, Fast and Slow"
+  author: "Daniel Kahneman"
+  genre: Psychology & philosophy
+  sources: ["National Academies Communication Award 2012"]
+
+- title: "Educated"
+  author: "Tara Westover"
+  genre: Memoir & biography
+  sources: ["Goodreads Choice Memoir 2018"]

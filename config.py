@@ -91,6 +91,9 @@ COVER_OVERRIDES = {
     "折傘的女人": "https://s2.eslite.com/unsafe/fit-in/x1200/filters:format(webp)/s.eslite.com/Upload/Product/201708/o/636390739856892500.jpg",
     "七層足印--李鄭屋徙置區口述歷史": "https://nrapp-prd.oss-cn-hongkong.aliyuncs.com/prod/9789620441721/9789620441721_bc_01.jpg?x-oss-process=image/resize,w_1480/quality,Q_80",
     "橫山家之味": "https://s2.eslite.com/unsafe/fit-in/x1200/filters:format(webp)/s.eslite.com/upload/product/o/2680409905007/ec301404.jpg",
+    "再生": "https://s2.eslite.com/unsafe/fit-in/x1200/filters:format(webp)/s.eslite.com/b2b/vendor/es2448858502_ni20260429161806821/main1_230213_665839.jpg",
+    "素食者": "https://covers.openlibrary.org/b/isbn/9780553448184-L.jpg",
+    "台灣地方政治讀本": "https://s2.eslite.com/unsafe/fit-in/x1200/smart/filters:sharpen(sigma):format(webp)/s.eslite.com/b2b/newItem/2026/09/30/8141_134043845_582_mainCoverImage1.jpg",
 }
 
 # "Not found" results are cached; retry them after this many days.
@@ -135,10 +138,6 @@ TASTE_GENRE_FOR_NOTION = {"Tool": "Science & tools"}
 
 TASTE_TOP_GENRES = 5     # genres in the ratio chart; the rest become "其他"
 TASTE_TOP_BOOKS = 10     # favourites shown
-TASTE_PICKS = 6          # "read next" suggestions
+TASTE_PICKS = 9          # "read next" suggestions (a 3 x 3 grid)
+TASTE_IMPRESS_MARGIN = 5   # "Impress me" genres must average this many points above your overall average
 TASTE_MIN_RATED = 3      # a genre needs this many rated books to be called "highest rated"
-
-# Playlist on the taste page. It only loads when a visitor presses play.
-# To change it, paste the id after "list=" in the YouTube Music link.
-PLAYLIST_ID = "PLKYsdNlEmtUQ"
-PLAYLIST_TITLE = "Recent Loop_Oct'26"

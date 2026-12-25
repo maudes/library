@@ -136,7 +136,7 @@ def render_doodles(env: Environment, out_dir: Path, common: dict) -> None:
 
 
 def render_taste(env: Environment, out_dir: Path, common: dict, taste: dict) -> None:
-    """taste/index.html: genre ratio, favourites, what to read next, to-read list."""
+    """taste/index.html: genre ratio, favourites, what to read next."""
     (out_dir / "taste").mkdir()
     (out_dir / "taste" / "index.html").write_text(
         env.get_template("taste.html").render(

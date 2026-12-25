@@ -1590,12 +1590,13 @@
     "status": "found"
   },
   "31c3d1f4-a99a-807e-b24a-f7ef27f96bec": {
-    "checked": "2026-10-13",
+    "checked": "2026-12-25",
     "cover": "covers/31c3d1f4-a99a-807e-b24a-f7ef27f96bec.jpg",
     "isbn": "9789864894529",
-    "signature": "素食者|채식주의자|韓江||",
+    "signature": "素食者|채식주의자|韓江||https://covers.openlibrary.org/b/isbn/9780553448184-L.jpg",
     "source": "google",
-    "status": "found"
+    "status": "found",
+    "v": 7
   },
   "3323d1f4-a99a-8017-bc02-e230500223bd": {
     "checked": "2026-10-13",
@@ -1812,9 +1813,9 @@
   },
   "43b3d1f4-a99a-80a6-b10b-cc2e6ed2853e": {
     "checked": "2026-12-25",
-    "cover": "",
+    "cover": "covers/43b3d1f4-a99a-80a6-b10b-cc2e6ed2853e.webp",
     "isbn": "9789573344179",
-    "signature": "再生||劉梓潔||",
+    "signature": "再生||劉梓潔||https://s2.eslite.com/unsafe/fit-in/x1200/filters:format(webp)/s.eslite.com/b2b/vendor/es2448858502_ni20260429161806821/main1_230213_665839.jpg",
     "source": "google",
     "status": "found",
     "v": 7
@@ -1824,6 +1825,24 @@
     "cover": "covers/43e3d1f4-a99a-80b8-be90-c222eee9db6a.jpg",
     "isbn": "9781503903142",
     "signature": "Truth and Lies|真相與謊言|Caroline Mitchell||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
+  "pick-04748397769a4d21": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-04748397769a4d21.jpg",
+    "isbn": "9789863876342",
+    "signature": "殘骸書||陳列||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
+  "pick-049193c0ac831392": {
+    "checked": "2026-12-25",
+    "cover": "",
+    "isbn": "9789863875079",
+    "signature": "白色畫像||賴香吟||",
     "source": "google",
     "status": "found",
     "v": 7
@@ -1864,6 +1883,15 @@
     "status": "found",
     "v": 6
   },
+  "pick-2be65412ad7cfb17": {
+    "checked": "2026-12-25",
+    "cover": "",
+    "isbn": "9789863444749",
+    "signature": "猛暑||林俊頴||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
   "pick-2c122391a897a60e": {
     "checked": "2026-11-08",
     "cover": "covers/pick-2c122391a897a60e.jpg",
@@ -1882,6 +1910,24 @@
     "status": "found",
     "v": 6
   },
+  "pick-2fdd44b9fce04b81": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-2fdd44b9fce04b81.jpg",
+    "isbn": "9780385353311",
+    "signature": "Station Eleven||Emily St. John Mandel||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
+  "pick-3daf6868947ecea7": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-3daf6868947ecea7.jpg",
+    "isbn": "9786263968257",
+    "signature": "野豬渡河||張貴興||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
   "pick-486cec3316307ba6": {
     "checked": "2026-11-08",
     "cover": "covers/pick-486cec3316307ba6.jpg",
@@ -1890,6 +1936,24 @@
     "source": "google",
     "status": "found",
     "v": 6
+  },
+  "pick-48d86bc0247c0019": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-48d86bc0247c0019.jpg",
+    "isbn": "9786269668762",
+    "signature": "海風酒店||吳明益||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
+  "pick-4dc7b243381964c2": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-4dc7b243381964c2.jpg",
+    "isbn": "9781526622440",
+    "signature": "Piranesi||Susanna Clarke||",
+    "source": "google",
+    "status": "found",
+    "v": 7
   },
   "pick-55bd16fb495440be": {
     "checked": "2026-11-08",
@@ -1918,6 +1982,15 @@
     "status": "found",
     "v": 6
   },
+  "pick-68780b4dfc8b70fd": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-68780b4dfc8b70fd.jpg",
+    "isbn": "9789869837330",
+    "signature": "鬼地方||陳思宏||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
   "pick-72ade181511410a9": {
     "checked": "2026-11-08",
     "cover": "covers/pick-72ade181511410a9.jpg",
@@ -1926,6 +1999,24 @@
     "source": "google",
     "status": "found",
     "v": 6
+  },
+  "pick-72d3c955f237cd7b": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-72d3c955f237cd7b.jpg",
+    "isbn": "9789864062379",
+    "signature": "成為真正的人||甘耀明||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
+  "pick-75ede1494774851c": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-75ede1494774851c.jpg",
+    "isbn": "9786263108004",
+    "signature": "七月爍爁||林俊頴||",
+    "source": "google",
+    "status": "found",
+    "v": 7
   },
   "pick-7754d31f36f905b4": {
     "checked": "2026-11-08",
@@ -1990,6 +2081,33 @@
     "status": "found",
     "v": 6
   },
+  "pick-addf13bb3c712049": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-addf13bb3c712049.jpg",
+    "isbn": "9789863449348",
+    "signature": "別送||鍾文音||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
+  "pick-b460c7d6c79d8f5c": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-b460c7d6c79d8f5c.jpg",
+    "isbn": "9786264330695",
+    "signature": "群島有事||朱宥勳||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
+  "pick-b7ba398cf235bd25": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-b7ba398cf235bd25.jpg",
+    "isbn": "9781846140556",
+    "signature": "Thinking, Fast and Slow||Daniel Kahneman||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
   "pick-c08df430c0b4c04e": {
     "checked": "2026-11-08",
     "cover": "covers/pick-c08df430c0b4c04e.jpg",
@@ -2007,6 +2125,15 @@
     "source": "google",
     "status": "found",
     "v": 6
+  },
+  "pick-c256952d597497cc": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-c256952d597497cc.jpg",
+    "isbn": "9780399590511",
+    "signature": "Educated||Tara Westover||",
+    "source": "google",
+    "status": "found",
+    "v": 7
   },
   "pick-c53fa7c60c900a57": {
     "checked": "2026-11-08",
@@ -2054,6 +2181,15 @@
     "status": "found",
     "v": 6
   },
+  "pick-e5d543f4d105c216": {
+    "checked": "2026-12-25",
+    "cover": "covers/pick-e5d543f4d105c216.jpg",
+    "isbn": "9789862626078",
+    "signature": "三體||劉慈欣||",
+    "source": "google",
+    "status": "found",
+    "v": 7
+  },
   "pick-ec1d818a884f2c77": {
     "checked": "2026-11-08",
     "cover": "covers/pick-ec1d818a884f2c77.jpg",
@@ -2095,24 +2231,6 @@
     "cover": "covers/pick-fa3063a0d0d10500.jpg",
     "isbn": "9781474625982",
     "signature": "Notes on an Execution||Danya Kukafka||",
-    "source": "google",
-    "status": "found",
-    "v": 6
-  },
-  "tbr-cef1efe05e2cdf25": {
-    "checked": "2026-12-05",
-    "cover": "covers/tbr-cef1efe05e2cdf25.jpg",
-    "isbn": "9781101993385",
-    "signature": "跳舞的熊|Dancing Bears: True Stories of People Nostalgic for Life Under Tyranny|Witold Szabłowski||",
-    "source": "google",
-    "status": "found",
-    "v": 7
-  },
-  "tbr-f6748051b617e658": {
-    "checked": "2026-11-08",
-    "cover": "covers/tbr-f6748051b617e658.jpg",
-    "isbn": "9786269316380",
-    "signature": "恰克與女孩||YUSUKE SAITOH||",
     "source": "google",
     "status": "found",
     "v": 6

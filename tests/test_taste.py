@@ -1,6 +1,6 @@
 import config
 from src.book import Book
-from src.taste import ShelfBook, genre_summary, load_genres, recommend
+from src.taste import ShelfBook, genre_summary, load_feedback, load_genres, recommend
 
 
 def book(title, genre_label="Police procedural", rating=None, site_genre="Fiction", **kw):
@@ -47,12 +47,12 @@ def shelf(title, genre, sources=()):
     return ShelfBook(book=Book(id=title, title=title, author="A", genre="", year=0), genre=genre, sources=list(sources))
 
 
-def test_recommend_skips_read_and_listed_books_and_marks_one_per_genre():
+def test_recommend_skips_read_books_and_marks_one_per_genre_first():
     books, genre_of = make([("Read", "Police procedural", 80), ("Other", "Police procedural", 80), ("Lit", "Literary fiction", 80)])
     summary = genre_summary(books, genre_of)
     pool = [shelf("Read", "Police procedural"), shelf("New crime", "Police procedural", ["x"]), shelf("Second crime", "Police procedural", ["x"]),
-            shelf("Listed", "Literary fiction"), shelf("New lit", "Literary fiction")]
-    picks = recommend(pool, summary, books, tbr=[shelf("Listed", "")], n=5)
+            shelf("New lit", "Literary fiction")]
+    picks = recommend(pool, summary, books, n=2)
     assert [p.book.title for p in picks] == ["New crime", "Second crime", "New lit"]
     assert [p.book.title for p in picks if p.shown] == ["New crime", "New lit"]
     assert "Police procedural" in picks[0].reason
@@ -139,41 +139,47 @@ def test_write_genre_gaps_is_sorted_and_keeps_chinese(tmp_path):
     assert json.loads(path.read_text(encoding="utf-8")) == []
 
 
-# --- To-read books you've since read drop off the to-read list -----------------
-
-from src.taste import drop_read
-
-
-def entry(title, second="", cover_url="", isbn=""):
-    return ShelfBook(book=Book(id=title, title=title, second_title=second, author="A", genre="", year=0,
-                               cover_url=cover_url, isbn=isbn))
-
-
-def test_drop_read_removes_books_in_the_read_list_ignoring_case_and_spacing():
-    read = [lib_book("1", "Dancing  Bears"), lib_book("2", "台灣地方政治讀本")]
-    kept = drop_read([entry("dancing bears"), entry("台灣地方政治讀本"), entry("Still To Read")], read)
-    assert [e.book.title for e in kept] == ["Still To Read"]
+def test_recommend_fills_the_grid_when_there_are_fewer_genres_than_slots():
+    books, genre_of = make([("Read", "Police procedural", 80)])
+    summary = genre_summary(books, genre_of)
+    pool = [shelf(f"Crime {i}", "Police procedural", ["x"]) for i in range(5)] + [shelf("Lit", "Literary fiction")]
+    picks = recommend(pool, summary, books, n=4)
+    shown = [p for p in picks if p.shown]
+    assert len(shown) == 4
+    assert {p.genre for p in shown} == {"Police procedural"}   # the first set is "My taste" books only
 
 
-def test_drop_read_matches_on_the_second_title_too():
-    read = [lib_book("1", "跳舞的熊", second="Dancing Bears")]
-    assert drop_read([entry("Dancing Bears")], read) == []
-    assert [e.book.title for e in drop_read([entry("Another Book", second="Other")], read)] == ["Another Book"]
+def test_presets_taste_impress_and_surprise():
+    # Crime is read most; Memoir is read less but rated highest (above the overall average).
+    books, genre_of = make([("C1", "Police procedural", 60), ("C2", "Police procedural", 60), ("C3", "Police procedural", 60),
+                            ("M1", "Memoir & biography", 95), ("M2", "Memoir & biography", 95), ("M3", "Memoir & biography", 95)])
+    summary = genre_summary(books, genre_of)
+    pool = [shelf("New crime", "Police procedural"), shelf("New memoir", "Memoir & biography"), shelf("New sci-fi", "Fantasy & sci-fi")]
+    config_top = config.TASTE_TOP_GENRES
+    try:
+        config.TASTE_TOP_GENRES = 1                # only Police procedural counts as "most read"
+        picks = {p.book.title: p.presets for p in recommend(pool, summary, books)}
+    finally:
+        config.TASTE_TOP_GENRES = config_top
+    assert picks["New crime"] == ["taste"]
+    assert picks["New memoir"] == ["impress", "surprise"]
+    assert picks["New sci-fi"] == ["surprise"]
 
 
-def test_drop_read_hands_the_cover_and_isbn_to_the_read_book():
-    read = lib_book("1", "台灣地方政治讀本")
-    drop_read([entry("台灣地方政治讀本", cover_url="https://example.com/c.jpg", isbn="9789863590000")], [read])
-    assert read.cover_url == "https://example.com/c.jpg" and read.isbn == "9789863590000"
+def test_feedback_never_removes_less_lowers_and_unknown_words_are_ignored(tmp_path, caplog):
+    path = tmp_path / "feedback.yml"
+    path.write_text("Seen it: never\nMeh: less\nGreat: more\nOdd: maybe\n", encoding="utf-8")
+    feedback = load_feedback(path)
+    assert feedback == {"seen it": 0.0, "meh": 0.3, "great": 2.0}
+    assert "unknown vote" in caplog.text
+    books, genre_of = make([("Read", "Police procedural", 80)])
+    summary = genre_summary(books, genre_of)
+    pool = [shelf("Seen it", "Police procedural", ["x"]), shelf("Meh", "Police procedural", ["x"]),
+            shelf("Great", "Police procedural", ["x"]), shelf("Plain", "Police procedural", ["x"])]
+    picks = recommend(pool, summary, books, feedback=feedback)
+    assert [p.book.title for p in picks] == ["Great", "Plain", "Meh"]      # best first; "Seen it" is gone
+    assert [p.weight for p in picks] == [2.0, 1.0, 0.3]
 
 
-def test_drop_read_never_overwrites_the_read_books_own_cover():
-    read = lib_book("1", "Book")
-    read.cover_url, read.isbn = "https://example.com/mine.jpg", "9780000000001"
-    drop_read([entry("Book", cover_url="https://example.com/theirs.jpg", isbn="9789999999999")], [read])
-    assert read.cover_url == "https://example.com/mine.jpg" and read.isbn == "9780000000001"
-
-
-def test_drop_read_keeps_everything_when_nothing_is_read():
-    tbr = [entry("A"), entry("B")]
-    assert drop_read(tbr, []) == tbr
+def test_load_feedback_without_a_file_is_empty(tmp_path):
+    assert load_feedback(tmp_path / "nope.yml") == {}

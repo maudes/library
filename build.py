@@ -18,7 +18,7 @@ from src.posts import load_posts
 from src.notion_source import capitalize_titles, load_from_csv, load_from_notion
 from src.render import render
 from src.stats import build_stats
-from src.taste import build_taste, drop_read, genre_gaps, load_genres, load_pool, load_tbr, write_genre_gaps
+from src.taste import build_taste, genre_gaps, load_feedback, load_genres, load_pool, write_genre_gaps
 
 ROOT = Path(__file__).resolve().parent
 
@@ -49,11 +49,10 @@ def main() -> int:
         books = load_from_notion(token, database_id)
     log.info("Loaded %d books", len(books))
 
-    # Books for the taste page (to-read, recommendations) get covers through the
-    # same lookup, so they must be in the same enrich() call (it prunes the cache).
-    tbr = drop_read(load_tbr(ROOT / "data" / "tbr.yml"), books)  # books you've read leave the to-read list
+    # Recommended books on the taste page get covers through the same lookup, so
+    # they must be in the same enrich() call (it prunes the cache).
     pool = load_pool(ROOT / "data" / "picks.yml")
-    shelf_books = [s.book for s in tbr + pool]
+    shelf_books = [s.book for s in pool]
 
     # CSV rows have different ids from Notion pages, so never prune the
     # (Notion-keyed) cache during a CSV build.
@@ -64,7 +63,7 @@ def main() -> int:
     genre_of = load_genres(ROOT / "data" / "genres.yml", books)
     if not args.csv:  # a CSV preview has different books; don't overwrite the real report
         write_genre_gaps(ROOT / "data" / "cache" / "genre_gaps.json", genre_gaps(books, genre_of))
-    taste = build_taste(books, stats["all_time"], genre_of, tbr, pool)
+    taste = build_taste(books, stats["all_time"], genre_of, pool, load_feedback(ROOT / "data" / "feedback.yml"))
     posts = load_posts(ROOT / "posts")
     log.info("Loaded %d posts", len(posts))
     render(books, stats, Path(args.out), posts=posts, taste=taste)

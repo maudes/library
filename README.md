@@ -23,7 +23,7 @@ Curious people can flip through my card, and I can flip through theirs.
 | Page | What it is |
 |---|---|
 | **Library** (`/`) | Every book I've finished (marked Done in Notion), with covers, ratings, summaries and stats. Browse as a list or cards; sort and filter. |
-| **Taste** (`/taste/`) | Genre breakdown, top picks, a to-be-read list (books I've read drop off it) and "what to read next" suggestions. |
+| **Taste** (`/taste/`) | Genre breakdown, top picks and a shufflable 3 × 3 grid of "what to read next" suggestions (presets: My taste, Impress me, Surprise me; a feedback file lowers or hides books I didn't like). |
 | **Blog** (`/blog/`) | Longer reading notes, written in Markdown. |
 | **Doodles** (`/doodles/`) | Drawings, grouped in series (30 Days Challenge, 少女摩門特), with a lightbox viewer. |
 
@@ -44,7 +44,7 @@ flowchart TB
     end
     subgraph L3["Data & services"]
         N[("Notion database<br/>books")]
-        Y["YAML + Markdown<br/>genres · to-read · posts"]
+        Y["YAML + Markdown<br/>genres · picks · posts"]
         G["Google Books · Open Library<br/>covers & ISBNs"]
     end
     subgraph L4["Quality gate (3 layers)"]
@@ -55,7 +55,7 @@ flowchart TB
         P["GitHub Pages<br/>static site"]
     end
     subgraph L6["In the browser"]
-        R["Google Analytics · YouTube playlist<br/>loaded by the live page"]
+        R["Google Analytics<br/>loaded by the live page"]
     end
     L1 --> L2 --> L3 --> L4 --> L5 --> L6
 ```
@@ -76,7 +76,7 @@ flowchart LR
     Y["YAML + posts"] -- read --> B
     B --> CA["commit new covers<br/>back to repo"]
     B --> S["GitHub Pages<br/>live site"]
-    S --> R["Browser: Analytics,<br/>YouTube on play"]
+    S --> R["Browser: Analytics"]
     M["Monthly schedule"] --> CT
 ```
 
@@ -85,9 +85,9 @@ flowchart LR
 - **Build:** Claude writes the **Python** site generator. `build.py` reads the
   **Notion database**, computes stats and rankings, and renders plain HTML with
   **Jinja2**. Browser JavaScript only handles sorting, filtering, the lightbox and
-  the playlist.
+  shuffling.
 - **Third-party services:** Notion (book data), Google Books and Open Library
-  (covers and ISBNs, cached in the repo), Google Analytics and a YouTube playlist
+  (covers and ISBNs, cached in the repo), Google Analytics
   (loaded in the visitor's browser).
 - **Guardrails:** three layers, each stricter than the last.
   1. `CLAUDE.md` tells Claude the project rules in every new chat.
@@ -109,7 +109,7 @@ time, and each area maps to a part of the site.
 |---|---|
 | **Design** | Finalize the look in Figma and release it as a design guideline via Figma MCP. Every later step follows it. |
 | **Main page** | Library page: list/card views, stats, sorting. |
-| **Taste** | Genre chart, to-be-read list, read-next suggestions. |
+| **Taste** | Genre chart, read-next suggestions. |
 | **Blog** | Reading notes in Markdown. |
 | **Doodles** | Drawing series and lightbox. |
 | **Maintenance** | Monthly refresh from Notion, cover/ISBN fixes, updates to the YAML files. |
@@ -125,14 +125,14 @@ Which file does what, and which page it serves.
 | `src/notion_source.py` | Reads Notion (or CSV), cleans and validates rows | Library |
 | `src/enrich.py` | Cover and ISBN lookup (Google Books → Open Library), cached | Library, Taste |
 | `src/stats.py` | All counts, averages, rankings and sort orders | Library |
-| `src/taste.py` | Genre ratio, to-read list, "read next" | Taste |
+| `src/taste.py` | Genre ratio, "read next" | Taste |
 | `src/posts.py` | Reads `posts/*.md` | Blog |
 | `src/doodles.py` | Turns `static/doodles/<series>/` images into series, makes thumbnails | Doodles |
 | `src/render.py` | Writes `site/` with Jinja2 | All |
 | `templates/` | HTML templates | All |
 | `static/` | `style.css`, JavaScript, covers, doodle images | All |
 | `posts/` | Reading-note Markdown files | Blog |
-| `data/` | Hand-edited YAML (genres, to-be-read, picks) and the cover/ISBN cache | Taste, Library |
+| `data/` | Hand-edited YAML (genres, picks, feedback) and the cover/ISBN cache | Taste, Library |
 | `scripts/` | PII/secret scan, genre check and the pre-push check | All |
 | `.githooks/` | Git pre-push hook that runs those checks | All |
 | `CLAUDE.md` | Project rules Claude loads in every new chat | — |
