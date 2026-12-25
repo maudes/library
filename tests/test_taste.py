@@ -199,3 +199,12 @@ def test_first_set_spreads_across_genres_without_forcing_small_ones():
     pool = [shelf(f"Crime {i}", "Police procedural", ["x"]) for i in range(6)]
     picks = recommend(pool, summary, books, n=6)
     assert sum(p.shown for p in picks) == config.TASTE_MAX_PER_GENRE   # a genre never fills the grid alone
+
+
+def test_build_taste_counts_loved_books_among_the_rated_ones():
+    from src.taste import build_taste
+    books, genre_of = make([("A", "Police procedural", 90), ("B", "Police procedural", 80), ("C", "Police procedural", 60),
+                            ("D", "Police procedural", None), ("Junk", "Police procedural", 95, "Fast-food")])
+    taste = build_taste(books, {"top10": [], "total": 4, "avg_rating": 77}, genre_of, [])
+    assert (taste["loved"], taste["rated"], taste["loved_pct"], taste["loved_one_in"]) == (2, 3, 67, 2)    # unrated and fast-food books don't count
+    assert taste["summary"]["best_genre_avg"] is not None

@@ -180,6 +180,7 @@ def genre_summary(books: list[Book], genre_of: dict[str, str]) -> dict:
         "all": rows,
         "top_genre": rows[0]["genre"] if rows else None,
         "best_genre": max(best, key=lambda r: (r["avg"], r["count"]))["genre"] if best else None,
+        "best_genre_avg": max(best, key=lambda r: (r["avg"], r["count"]))["avg"] if best else None,
     }
 
 
@@ -335,8 +336,14 @@ def build_taste(books: list[Book], all_time: dict, genre_of: dict[str, str],
                 pool: list[ShelfBook], feedback: dict[str, float] | None = None) -> dict:
     """Everything templates/taste.html shows."""
     summary = genre_summary(books, genre_of)
+    rated = [b for b in books if counts_in_stats(b) and b.rating is not None]
+    loved = [b for b in rated if b.rating >= config.HIGH_RATING]
     return {
         "summary": summary,
+        "loved": len(loved),                                    # rated HIGH_RATING or more
+        "loved_pct": round(len(loved) * 100 / len(rated)) if rated else None,
+        "loved_one_in": round(len(rated) / len(loved)) if loved else None,   # "about 1 in N rated books"
+        "rated": len(rated),
         "genre_of": genre_of,
         "top_books": all_time["top10"],
         "total": all_time["total"],

@@ -140,6 +140,6 @@ def render_taste(env: Environment, out_dir: Path, common: dict, taste: dict) -> 
     (out_dir / "taste").mkdir()
     (out_dir / "taste" / "index.html").write_text(
         env.get_template("taste.html").render(
-            **common, root="../", current_page="taste", taste=taste,
+            **common, root="../", current_page="taste", taste=taste, high_rating=config.HIGH_RATING,
             taste_js_version=asset_version("taste.js")),
         encoding="utf-8")

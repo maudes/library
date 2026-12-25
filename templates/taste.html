@@ -17,9 +17,9 @@
 
 <div class="taste-overview">
 <div class="taste-metrics">
-  <div class="taste-metric taste-metric-main"><span>Books read</span><strong>{{ taste.total }}</strong></div>
+  <div class="taste-metric taste-metric-main"><span>Loved it</span><strong>{{ taste.loved }}</strong>{% if taste.loved_one_in %}<small>About 1 in {{ taste.loved_one_in }} rated books scored {{ high_rating }}%+</small>{% endif %}</div>
   <div class="taste-metric"><span>Average rating</span><strong>{{ taste.avg_rating | pct }}</strong></div>
-  <div class="taste-metric"><span>Highest-rated genre</span><strong>{{ s.best_genre | default("—") }}</strong></div>
+  <div class="taste-metric"><span>Highest-rated genre</span><strong>{{ s.best_genre | default("—") }}</strong>{% if s.best_genre_avg %}<small>{{ s.best_genre_avg }}% on average</small>{% endif %}</div>
 </div>
 
 {% if s.chart %}

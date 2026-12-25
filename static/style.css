@@ -470,9 +470,11 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid
 .taste-metric span { display: block; font-size: 12px; color: var(--muted); }
 .taste-metric strong { font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1.1; }
 .taste-metric:last-child strong { font-size: 30px; line-height: 1.15; }
+.taste-metric small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
 .taste-metric-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .taste-metric-main span { color: var(--on-accent); opacity: .8; }
 .taste-metric-main strong { color: var(--total-number); }
+.taste-metric-main small { color: var(--on-accent); opacity: .8; }
 .taste-section { margin: 0 0 44px; }
 .taste-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .taste-head h2 { font-size: 26px; }
