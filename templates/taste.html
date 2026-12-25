@@ -81,15 +81,15 @@
     </div>
   </div>
   <p class="taste-sub-head" id="picks-note" data-taste="The genres I read most, matched to my ratings. Picked from award lists." data-impress="The best books in the genres I rate highest." data-surprise="Genres I rarely read: things I might love but haven't tried yet.">The genres I read most, matched to my ratings. Picked from award lists.</p>
-  <ul class="taste-picks" id="taste-picks" data-count="{{ taste.picks_count }}">
+  <ul class="taste-picks" id="taste-picks" data-count="{{ taste.picks_count }}" data-max-zh="{{ taste.max_chinese }}" data-max-genre="{{ taste.max_per_genre }}">
     {% for p in taste.picks %}
-    <li class="card" data-genre="{{ p.genre }}" data-presets="{{ p.presets | join(' ') }}" data-weight="{{ p.weight }}"{% if not p.shown %} hidden{% endif %}>
+    <li class="card" data-genre="{{ p.genre }}" data-presets="{{ p.presets | join(' ') }}" data-weight="{{ p.weight }}" data-lang="{{ 'zh' if p.chinese else '' }}"{% if not p.shown %} hidden{% endif %}>
       {{ cover(p.book, "md", root) }}
       <div>
         <h3 class="clamp clamp-2">{{ p.book.title }}</h3>
         <p class="taste-meta clamp-1">{{ p.book.author }}</p>
         <p class="taste-reason">{{ p.reason }}</p>
-        {% for src in p.sources %}<span class="taste-tag">{{ src }}</span>{% endfor %}
+        {% for src in p.sources %}<span class="taste-tag" title="{{ src }}">{{ src }}</span>{% endfor %}
       </div>
     </li>
     {% endfor %}

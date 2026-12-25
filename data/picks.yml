@@ -3,7 +3,8 @@
 # The page picks the books that best fit your reading (your most-read genres and
 # how highly you rate them) and skips anything you've read.
 # Each entry: title, author, genre (one of TASTE_GENRES in config.py), sources
-# (the lists it appeared on). Optional: second_title, isbn, cover_url.
+# (the lists it appeared on; keep each name short, about 25 characters, so the
+# tag on the card stays on one line). Optional: second_title, isbn, cover_url.
 # Refresh this pool once a year, e.g. after the Goodreads Choice and NYT lists.
 
 - title: "Ordinary Grace"
@@ -39,27 +40,27 @@
 - title: "The Silent Patient"
   author: "Alex Michaelides"
   genre: Psychological thriller
-  sources: ["Goodreads Choice Mystery & Thriller 2019"]
+  sources: ["Goodreads Mystery 2019"]
 
 - title: "The Guest List"
   author: "Lucy Foley"
   genre: Psychological thriller
-  sources: ["Goodreads Choice Mystery & Thriller 2020"]
+  sources: ["Goodreads Mystery 2020"]
 
 - title: "The Last Thing He Told Me"
   author: "Laura Dave"
   genre: Psychological thriller
-  sources: ["Goodreads Choice Mystery & Thriller 2021"]
+  sources: ["Goodreads Mystery 2021"]
 
 - title: "The God of the Woods"
   author: "Liz Moore"
   genre: Psychological thriller
-  sources: ["Goodreads Choice Mystery & Thriller 2024"]
+  sources: ["Goodreads Mystery 2024"]
 
 - title: "The Girl on the Train"
   author: "Paula Hawkins"
   genre: Psychological thriller
-  sources: ["Goodreads Choice Mystery & Thriller 2015"]
+  sources: ["Goodreads Mystery 2015"]
 
 - title: "Five Decembers"
   author: "James Kestrel"
@@ -74,12 +75,12 @@
 - title: "The Maid"
   author: "Nita Prose"
   genre: Classic mystery
-  sources: ["Goodreads Choice Mystery & Thriller 2022"]
+  sources: ["Goodreads Mystery 2022"]
 
 - title: "Not Quite Dead Yet"
   author: "Holly Jackson"
   genre: Classic mystery
-  sources: ["Goodreads Choice Mystery & Thriller 2025"]
+  sources: ["Goodreads Mystery 2025"]
 
 - title: "Shuggie Bain"
   author: "Douglas Stuart"
@@ -114,51 +115,52 @@
 - title: "流浪の月"
   author: "凪良ゆう"
   genre: Literary fiction
-  sources: ["Japan Booksellers' Award 2020"]
+  sources: ["Japan Booksellers 2020"]
 
 - title: "成瀬は天下を取りにいく"
   author: "宮島未奈"
   genre: Literary fiction
-  sources: ["Japan Booksellers' Award 2024"]
+  sources: ["Japan Booksellers 2024"]
 
 - title: "Evicted: Poverty and Profit in the American City"
   author: "Matthew Desmond"
   genre: Society & politics
-  sources: ["Pulitzer General Nonfiction 2017"]
+  sources: ["Pulitzer Nonfiction 2017"]
 
 - title: "Invisible Child"
   author: "Andrea Elliott"
   genre: Society & politics
-  sources: ["Pulitzer General Nonfiction 2022"]
+  sources: ["Pulitzer Nonfiction 2022"]
 
 - title: "Amity and Prosperity"
   author: "Eliza Griswold"
   genre: Society & politics
-  sources: ["Pulitzer General Nonfiction 2019"]
+  sources: ["Pulitzer Nonfiction 2019"]
 
 - title: "A Day in the Life of Abed Salama"
   author: "Nathan Thrall"
   genre: Society & politics
-  sources: ["Pulitzer General Nonfiction 2024"]
+  sources: ["Pulitzer Nonfiction 2024"]
 
 - title: "Locking Up Our Own"
   author: "James Forman Jr."
   genre: Society & politics
-  sources: ["Pulitzer General Nonfiction 2018"]
+  sources: ["Pulitzer Nonfiction 2018"]
 
 - title: "To the Success of Our Hopeless Cause"
   author: "Benjamin Nathans"
   genre: History & anthropology
-  sources: ["Pulitzer General Nonfiction 2025"]
+  sources: ["Pulitzer Nonfiction 2025"]
 
 - title: "Wilmington's Lie"
   author: "David Zucchino"
   genre: History & anthropology
-  sources: ["Pulitzer General Nonfiction 2021"]
+  sources: ["Pulitzer Nonfiction 2021"]
 
 # --- Taiwanese books (Chinese) ---
-# Award names are as reported by Taiwanese press; "Golden Tripod" = 臺灣文學獎金典獎
-# 年度大獎, "Openbook" = Openbook 好書獎 年度中文創作. Year left out where I couldn't confirm it.
+# "Golden Tripod" = 臺灣文學獎金典獎: grand prize (年度大獎) for all of these except 猛暑,
+# which won the 2018 長篇小說 category prize. "Openbook" = Openbook 好書獎 年度中文創作.
+# Every award below was checked against a source page; see the verification rule in CLAUDE.md.
 
 - title: "野豬渡河"
   author: "張貴興"
@@ -183,7 +185,7 @@
 - title: "鬼地方"
   author: "陳思宏"
   genre: Literary fiction
-  sources: ["Golden Tripod"]
+  sources: ["Golden Tripod 2020"]
 
 - title: "海風酒店"
   author: "吳明益"
@@ -198,41 +200,101 @@
 - title: "殘骸書"
   author: "陳列"
   genre: Society & politics
-  sources: ["Golden Tripod"]
-
-- title: "群島有事"
-  author: "朱宥勳"
-  genre: Society & politics
-  sources: ["Openbook 2025"]
+  sources: ["Golden Tripod 2023"]
 
 - title: "別送"
   author: "鍾文音"
   genre: Memoir & biography
-  sources: ["Golden Tripod"]
+  sources: ["Golden Tripod 2021"]
 
 # --- Outside my usual genres ("Surprise me") ---
-
-- title: "三體"
-  author: "劉慈欣"
-  genre: Fantasy & sci-fi
-  sources: ["Hugo Best Novel 2015"]
 
 - title: "Piranesi"
   author: "Susanna Clarke"
   genre: Fantasy & sci-fi
-  sources: ["Women's Prize for Fiction 2021"]
+  sources: ["Women's Prize 2021"]
 
 - title: "Station Eleven"
   author: "Emily St. John Mandel"
   genre: Fantasy & sci-fi
-  sources: ["Arthur C. Clarke Award 2015"]
+  sources: ["Clarke Award 2015"]
 
 - title: "Thinking, Fast and Slow"
   author: "Daniel Kahneman"
   genre: Psychology & philosophy
-  sources: ["National Academies Communication Award 2012"]
+  sources: ["National Academies 2012"]
 
 - title: "Educated"
   author: "Tara Westover"
   genre: Memoir & biography
-  sources: ["Goodreads Choice Memoir 2018"]
+  sources: ["Goodreads Memoir 2018"]
+
+# --- Books I have said I want to read, and ones in the same spirit ---
+
+- title: "Dancing Bears"
+  second_title: "跳舞的熊"
+  author: "Witold Szabłowski"
+  genre: Society & politics
+  sources: ["On my wish list"]
+
+- title: "The Origins of Totalitarianism"
+  author: "Hannah Arendt"
+  genre: Society & politics
+  sources: ["Le Monde 100 Books"]
+
+- title: "Nausea"
+  author: "Jean-Paul Sartre"
+  genre: Psychology & philosophy
+  sources: ["Sartre, Nobel 1964"]
+
+# --- More outside my usual genres ---
+
+- title: "Just Kids"
+  author: "Patti Smith"
+  genre: Memoir & biography
+  sources: ["National Book Award 2010"]
+
+- title: "The Year of Magical Thinking"
+  author: "Joan Didion"
+  genre: Memoir & biography
+  sources: ["National Book Award 2005"]
+
+- title: "H Is for Hawk"
+  author: "Helen Macdonald"
+  genre: Memoir & biography
+  sources: ["Samuel Johnson Prize 2014"]
+
+- title: "The Argonauts"
+  author: "Maggie Nelson"
+  genre: Gender studies
+  sources: ["NBCC Criticism"]
+
+- title: "Invisible Women"
+  author: "Caroline Criado Perez"
+  genre: Gender studies
+  sources: ["Royal Society Prize 2019"]
+
+- title: "The Emperor of All Maladies"
+  author: "Siddhartha Mukherjee"
+  genre: Science & tools
+  sources: ["Pulitzer Nonfiction 2011"]
+
+- title: "The Sixth Extinction"
+  author: "Elizabeth Kolbert"
+  genre: Science & tools
+  sources: ["Pulitzer Nonfiction 2015"]
+
+- title: "The Warmth of Other Suns"
+  author: "Isabel Wilkerson"
+  genre: History & anthropology
+  sources: ["NBCC Nonfiction"]
+
+- title: "The Left Hand of Darkness"
+  author: "Ursula K. Le Guin"
+  genre: Fantasy & sci-fi
+  sources: ["Hugo and Nebula 1970"]
+
+- title: "The Fifth Season"
+  author: "N. K. Jemisin"
+  genre: Fantasy & sci-fi
+  sources: ["Hugo Best Novel 2016"]

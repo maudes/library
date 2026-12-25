@@ -489,7 +489,7 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid
 .taste-picks li > div { min-width: 0; }
 .taste-picks h3 { font-size: 17px; }
 .taste-reason { margin: 8px 0 6px; font-size: 13px; }
-.taste-tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; background: var(--pill-nonfiction-bg); color: var(--pill-nonfiction-fg); }
+.taste-tag { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; margin: 0 4px 4px 0; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; background: var(--pill-nonfiction-bg); color: var(--pill-nonfiction-fg); }
 
 @media (min-width: 1100px) {
   .taste-top { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 22px 12px; }

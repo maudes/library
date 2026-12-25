@@ -198,6 +198,7 @@ class ShelfBook:
     shown: bool = False      # part of the first set of recommendations (the rest appear on shuffle)
     presets: list[str] = field(default_factory=list)   # which page presets can show it (see PRESETS)
     weight: float = 1.0      # how often it is drawn (data/feedback.yml: less / more)
+    chinese: bool = False    # a Chinese-language book; the page keeps these to about 10% of a set
 
 
 def _shelf_book(prefix: str, entry: dict) -> ShelfBook | None:
@@ -245,6 +246,13 @@ PRESETS = ("taste", "impress", "surprise")
 #   never  not shown at all (already read and didn't like it, or not interested)
 #   less   drawn less often
 #   more   drawn more often
+def is_chinese(title: str) -> bool:
+    """A Chinese-language title: has Han characters and no Japanese kana or Korean hangul."""
+    has_han = any("\u4e00" <= c <= "\u9fff" for c in title)
+    other = any("\u3040" <= c <= "\u30ff" or "\uac00" <= c <= "\ud7af" for c in title)
+    return has_han and not other
+
+
 FEEDBACK_WEIGHT = {"never": 0.0, "less": 0.3, "more": 2.0}
 
 
@@ -268,8 +276,8 @@ def recommend(pool: list[ShelfBook], summary: dict, books: list[Book],
     score = how much you read the genre x how highly you rate it, plus a small
     bonus per list the book appears on. Books you've read are left out. Each
     book is tagged with its `presets`. The best n "taste" books are marked
-    `shown` (the page's first set), one per genre first, then the next best to
-    fill the grid; the page's Shuffle button picks other combinations, drawing
+    `shown` (the page's first set), keeping to TASTE_MAX_CHINESE Chinese-language
+    books and TASTE_MAX_PER_GENRE of any one genre; the page's Shuffle button picks other combinations, drawing
     books with a higher `weight` more often (see data/feedback.yml).
     """
     n = config.TASTE_PICKS if n is None else n
@@ -283,6 +291,7 @@ def recommend(pool: list[ShelfBook], summary: dict, books: list[Book],
         if title_id(s.book.title) in known or (s.book.second_title and title_id(s.book.second_title) in known):
             continue
         s.weight = feedback.get(title_id(s.book.title), 1.0)
+        s.chinese = is_chinese(s.book.title)
         if s.weight == 0:
             continue
         row = by_genre.get(s.genre)
@@ -293,6 +302,8 @@ def recommend(pool: list[ShelfBook], summary: dict, books: list[Book],
             s.reason = f"You've read {row['count']} in {s.genre}{avg_text}"
         else:
             s.reason = "Something outside your usual genres"
+        if s.chinese:
+            s.weight *= config.TASTE_CHINESE_WEIGHT
         scored.append(((share * avg + 0.04 * len(s.sources)) * s.weight, s))
     scored.sort(key=lambda t: -t[0])
 
@@ -304,16 +315,17 @@ def recommend(pool: list[ShelfBook], summary: dict, books: list[Book],
         s.presets = [p for p, ok in (("taste", s.genre in top), ("impress", s.genre in loved),
                                      ("surprise", s.genre not in top)) if ok]
 
-    first = []
-    seen = set()
+    chosen = []
     for _, s in scored:
+        if len(chosen) >= n:
+            break
         if "taste" not in s.presets:
             continue
-        if s.genre not in seen:
-            seen.add(s.genre)
-            first.append(s)
-    chosen = first[:n]
-    chosen += [s for _, s in scored if "taste" in s.presets and s not in chosen][:n - len(chosen)]
+        if s.chinese and sum(c.chinese for c in chosen) >= config.TASTE_MAX_CHINESE:
+            continue
+        if sum(c.genre == s.genre for c in chosen) >= config.TASTE_MAX_PER_GENRE:
+            continue
+        chosen.append(s)
     for s in chosen:
         s.shown = True
     return [s for _, s in scored]
@@ -331,4 +343,6 @@ def build_taste(books: list[Book], all_time: dict, genre_of: dict[str, str],
         "avg_rating": all_time["avg_rating"],
         "picks": recommend(pool, summary, books, feedback=feedback),
         "picks_count": config.TASTE_PICKS,
+        "max_chinese": config.TASTE_MAX_CHINESE,
+        "max_per_genre": config.TASTE_MAX_PER_GENRE,
     }

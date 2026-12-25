@@ -47,14 +47,14 @@ def shelf(title, genre, sources=()):
     return ShelfBook(book=Book(id=title, title=title, author="A", genre="", year=0), genre=genre, sources=list(sources))
 
 
-def test_recommend_skips_read_books_and_marks_one_per_genre_first():
+def test_recommend_skips_read_books_and_marks_the_best_first():
     books, genre_of = make([("Read", "Police procedural", 80), ("Other", "Police procedural", 80), ("Lit", "Literary fiction", 80)])
     summary = genre_summary(books, genre_of)
     pool = [shelf("Read", "Police procedural"), shelf("New crime", "Police procedural", ["x"]), shelf("Second crime", "Police procedural", ["x"]),
             shelf("New lit", "Literary fiction")]
     picks = recommend(pool, summary, books, n=2)
     assert [p.book.title for p in picks] == ["New crime", "Second crime", "New lit"]
-    assert [p.book.title for p in picks if p.shown] == ["New crime", "New lit"]
+    assert [p.book.title for p in picks if p.shown] == ["New crime", "Second crime"]
     assert "Police procedural" in picks[0].reason
 
 
@@ -139,16 +139,6 @@ def test_write_genre_gaps_is_sorted_and_keeps_chinese(tmp_path):
     assert json.loads(path.read_text(encoding="utf-8")) == []
 
 
-def test_recommend_fills_the_grid_when_there_are_fewer_genres_than_slots():
-    books, genre_of = make([("Read", "Police procedural", 80)])
-    summary = genre_summary(books, genre_of)
-    pool = [shelf(f"Crime {i}", "Police procedural", ["x"]) for i in range(5)] + [shelf("Lit", "Literary fiction")]
-    picks = recommend(pool, summary, books, n=4)
-    shown = [p for p in picks if p.shown]
-    assert len(shown) == 4
-    assert {p.genre for p in shown} == {"Police procedural"}   # the first set is "My taste" books only
-
-
 def test_presets_taste_impress_and_surprise():
     # Crime is read most; Memoir is read less but rated highest (above the overall average).
     books, genre_of = make([("C1", "Police procedural", 60), ("C2", "Police procedural", 60), ("C3", "Police procedural", 60),
@@ -183,3 +173,29 @@ def test_feedback_never_removes_less_lowers_and_unknown_words_are_ignored(tmp_pa
 
 def test_load_feedback_without_a_file_is_empty(tmp_path):
     assert load_feedback(tmp_path / "nope.yml") == {}
+
+
+def test_is_chinese_means_han_titles_without_kana_or_hangul():
+    from src.taste import is_chinese
+    assert is_chinese("鬼地方") and is_chinese("三體")
+    assert not is_chinese("Piranesi") and not is_chinese("流浪の月") and not is_chinese("채식주의자")
+
+
+def test_first_set_keeps_chinese_books_within_the_cap():
+    books, genre_of = make([("Read", "Literary fiction", 90)])
+    summary = genre_summary(books, genre_of)
+    pool = [shelf(t, "Literary fiction", ["x", "y"]) for t in ("鬼地方", "猛暑", "七月爍爁")] + \
+           [shelf("English one", "Literary fiction"), shelf("English two", "Literary fiction")]
+    picks = recommend(pool, summary, books, n=4)
+    shown = [p for p in picks if p.shown]
+    assert sum(p.chinese for p in shown) == config.TASTE_MAX_CHINESE
+    assert len(shown) == 3                     # 2 English + 1 Chinese; the cap leaves the 4th slot empty
+    assert all(p.weight == config.TASTE_CHINESE_WEIGHT for p in picks if p.chinese)
+
+
+def test_first_set_spreads_across_genres_without_forcing_small_ones():
+    books, genre_of = make([("Read", "Police procedural", 80)])
+    summary = genre_summary(books, genre_of)
+    pool = [shelf(f"Crime {i}", "Police procedural", ["x"]) for i in range(6)]
+    picks = recommend(pool, summary, books, n=6)
+    assert sum(p.shown for p in picks) == config.TASTE_MAX_PER_GENRE   # a genre never fills the grid alone

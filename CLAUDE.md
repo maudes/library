@@ -37,5 +37,9 @@ test for it.
 - Work on one area at a time: Design, Main page, Taste, Blog, Doodles, Maintenance.
   Follow the Figma design guideline for visual changes.
 - Add or update a test with every behaviour change in `src/`.
+- Verify facts before they go on the site: award names and years, authors, titles
+  added to `data/picks.yml` or any copy must be checked against a source page, not
+  written from memory. Tests can't check this (it needs the web), so do it as part
+  of testing and say in the report which claims were checked and which weren't.
 - Don't commit or push unless I ask. Say what you changed and what you didn't verify.
 - Keep README.md short and written for outside readers, not for me.
