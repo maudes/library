@@ -1,6 +1,51 @@
 /* Maude's Library — all styles. Colours are defined once here. */
 
+/* Default: the colours of maudes.github.io: navy ink, blue accent, magenta pop, warm paper */
 :root {
+  --bg: #edebdc;
+  --surface: #f7f6ec;
+  --line: #d7d4c0;
+  --line-soft: #e4e2d1;
+  --ink: #16284a;                /* navy */
+  --muted: #5d6a85;
+  --pill: #e2e0cf;
+  --table-head: #e3e1d0;
+
+  /* Accent: the big "Total read" card, active buttons, focus rings */
+  --accent: #204e93;
+  --accent-strong: #183c72;
+  --on-accent: #eef2fa;          /* text on the accent colour */
+  --total-number: #ffffff;       /* the big number in the Total card */
+
+  /* Genre chart slices + legend dots */
+  --chart-1: #204e93;
+  --chart-2: #d83e7f;            /* magenta */
+  --chart-3: #a9b6cf;
+
+  /* Cover placeholder */
+  --cover-bg: #e2e0cf;
+  --cover-border: #d1ceb9;
+  --cover-icon: #9badcb;
+
+  /* Genre pills: background / text */
+  --pill-fiction-bg: #dde5f3;     --pill-fiction-fg: #204e93;
+  --pill-nonfiction-bg: #f8dbe8;  --pill-nonfiction-fg: #a3265b;
+  --pill-tool-bg: #e5e8ee;        --pill-tool-fg: #475367;
+  --pill-fastfood-bg: #e8e6d8;    --pill-fastfood-fg: #5d6a85;
+
+  --serif: "Newsreader", "Songti TC", "Noto Serif TC", Georgia, serif;
+  --sans: "Inter", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --radius: 12px;
+}
+
+/* ---------- Colour palettes ----------
+   Visitors can shuffle between these with the button in the header
+   (app.js sets <html data-palette="...">). "current" = the :root colours
+   above (the maudes.github.io navy and magenta). To add a palette: copy a block, change the colours, and add its
+   name to PALETTES in config.py. */
+
+/* Sage: the original green library palette */
+:root[data-palette="sage"] {
   --bg: #f4efe5;
   --surface: #fbf8f2;
   --line: #e3dbca;
@@ -32,16 +77,7 @@
   --pill-tool-bg: #e3e6dc;        --pill-tool-fg: #55624a;
   --pill-fastfood-bg: #ece6dc;    --pill-fastfood-fg: #7b7566;
 
-  --serif: "Newsreader", "Songti TC", "Noto Serif TC", Georgia, serif;
-  --sans: "Inter", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
-  --radius: 12px;
 }
-
-/* ---------- Colour palettes ----------
-   Visitors can shuffle between these with the button in the header
-   (app.js sets <html data-palette="...">). "current" = the :root colours
-   above. To add a palette: copy a block, change the colours, and add its
-   name to PALETTES in config.py. */
 
 /* Lemons: #464f42 olive · #fbde44 lemon · #ede5d1 cream */
 :root[data-palette="lemons"] {
@@ -54,19 +90,6 @@
   --pill-nonfiction-bg: #fcefa5; --pill-nonfiction-fg: #5e5000;
   --pill-tool-bg: #e7e4d3;       --pill-tool-fg: #575e4f;
   --pill-fastfood-bg: #e9e2d1;   --pill-fastfood-fg: #6d7164;
-}
-
-/* IDEA: #204e93 blue · #d83e7f pink · #edebdc paper */
-:root[data-palette="idea"] {
-  --bg: #edebdc; --surface: #f8f7ef; --line: #d9d6c3; --line-soft: #e5e3d3;
-  --ink: #1b2233; --muted: #686d77; --pill: #e2e0cf; --table-head: #e3e1d0;
-  --accent: #204e93; --accent-strong: #183c72; --on-accent: #eef2fa; --total-number: #ffffff;
-  --chart-1: #204e93; --chart-2: #d83e7f; --chart-3: #a9b6cf;
-  --cover-bg: #e2e0cf; --cover-border: #d1ceb9; --cover-icon: #9badcb;
-  --pill-fiction-bg: #dde5f3;    --pill-fiction-fg: #204e93;
-  --pill-nonfiction-bg: #f8dbe8; --pill-nonfiction-fg: #a3265b;
-  --pill-tool-bg: #e5e8ee;       --pill-tool-fg: #475367;
-  --pill-fastfood-bg: #e8e6d8;   --pill-fastfood-fg: #686d77;
 }
 
 /* Autumn: #9f483e rust · #f09c41 amber · #f5e3bf wheat */
@@ -445,7 +468,8 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid
 .taste-metrics { display: grid; grid-template-rows: repeat(3, 1fr); gap: 10px; }
 .taste-metric { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 16px; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 .taste-metric span { display: block; font-size: 12px; color: var(--muted); }
-.taste-metric strong { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.2; }
+.taste-metric strong { font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1.1; }
+.taste-metric:last-child strong { font-size: 30px; line-height: 1.15; }
 .taste-metric-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .taste-metric-main span { color: var(--on-accent); opacity: .8; }
 .taste-metric-main strong { color: var(--total-number); }
@@ -504,8 +528,8 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid
   .taste-metrics { gap: 8px; }
   .taste-top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
   .taste-metric { padding: 12px; }
-  .taste-metric strong { font-size: 22px; }
-  .taste-metric:last-child strong { font-size: 18px; line-height: 1.35; }
+  .taste-metric strong { font-size: 34px; }
+  .taste-metric:last-child strong { font-size: 20px; line-height: 1.25; }
   .taste-genres { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
   .taste-donut { display: none; }
   .taste-bars li { grid-template-columns: 120px minmax(0, 1fr) 40px; }

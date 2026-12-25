@@ -57,7 +57,7 @@ SITE_HOSTNAME = "maudes.github.io"
 # Colour palettes visitors can shuffle between (the header button).
 # "current" is the default; each other name needs a matching
 # :root[data-palette="..."] block in static/style.css.
-PALETTES = ["current", "lemons", "idea", "autumn"]
+PALETTES = ["current", "lemons", "sage", "autumn"]
 
 # The reading list's "80%+" filter shows books rated at least this much.
 HIGH_RATING = 80
