@@ -478,7 +478,8 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid
 .taste-head h2 { font-size: 26px; }
 .taste-head span { font-size: 12.5px; color: var(--muted); text-align: right; }
 .taste-genres-wrap { display: flex; flex-direction: column; min-width: 0; }
-.taste-card-title { font-size: 20px; margin-bottom: 10px; }
+.taste-card-title { font-size: 32px; line-height: 1.15; color: var(--accent); margin-bottom: 20px; }
+.taste-card-title::after { content: ""; display: block; width: 44px; height: 4px; margin-top: 10px; border-radius: 2px; background: var(--chart-2); }
 .taste-bars-wrap { min-width: 0; }
 .taste-genres { flex: 1; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; padding: 14px 20px; }
 .taste-donut { width: 150px; height: 150px; border-radius: 50%; position: relative; }
@@ -531,6 +532,7 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid
   .taste-metric strong { font-size: 34px; }
   .taste-metric:last-child strong { font-size: 20px; line-height: 1.25; }
   .taste-genres { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
+  .taste-card-title { font-size: 26px; margin-bottom: 16px; }
   .taste-donut { display: none; }
   .taste-bars li { grid-template-columns: 120px minmax(0, 1fr) 40px; }
   .taste-picks { grid-template-columns: minmax(0, 1fr); }
