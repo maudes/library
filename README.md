@@ -14,8 +14,8 @@ The longer-term idea is **passive social**: no feeds, likes or push notification
 Curious people can flip through my card, and I can flip through theirs.
 
 - **v1:** my own records only. No accounts, no social features.
-- **Built with AI:** my first project built fully with AI. I designed it and set
-  the rules; Claude wrote the code and tests.
+- **Built with AI:** the first product I shipped end to end with AI. I designed it
+  and set the rules; Claude wrote the code and tests.
 - **Next:** shareable library cards, the start of the passive social layer.
 
 ## Site structure
